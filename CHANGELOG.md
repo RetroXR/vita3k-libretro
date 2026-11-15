@@ -2,7 +2,7 @@
 
 What changed in the libretro core of this fork, newest first. Changes that come with a merge of upstream Vita3K are in upstream's own history; a merge is noted here with the upstream version it brought in.
 
-## Unreleased
+## November 2026
 
 - What the user makes is kept in RetroArch's save directory, which can be synced to cloud storage, in its `vita3k` folder laid out as the Vita's storage, wherever Storage Location puts the rest: the accounts with their saves, trophies and play times (`ux0/user`), the photo album (`ux0/picture`) and the registry (`vd0/registry/system.dreg`). What the core's folder still has there (from earlier builds, or a standalone Vita3K folder copied in) is moved over at the next start or reset, shown as Moving data, merged with what the save directory has: a file it already has stays where it was, with a warning in the log. Remove Content's saves and trophies option and Remove Account delete them there. `ux0/data`, where homebrew and ports keep their game files, stays in the core's folder (sco8487).
 - The registry works: the core never started it (upstream does so from its GUI), so every sceRegMgr call of a game ran on an empty one, reads finding nothing and writes being dropped. Its template comes with the firmware, and `system.dreg` is made from it when missing (sco8487).
@@ -25,8 +25,11 @@ What changed in the libretro core of this fork, newest first. Changes that come 
 - The notice that an option change needs the content restarted also comes for PS TV Mode, NGS Audio Engine, File Loading Delay, PSN Signed In, the system language, date and time formats, Confirm Button and the HTTP options, not only for the GPU, CPU, modules and Content ones (#2, i30817).
 - Upstream Vita3K merged up to build 4250 (66ddb35d6): the kernel links a wait queue's waiters in place, the gdb stub describes the ARM, VFP and NEON registers, and ffmpeg-core is updated.
 - Modules: the firmware's modules are listed as soon as Modules Mode (System) is switched to Auto & Manual or Manual, not only from the next start; with the firmware installed at the first start, the list looked missing (sco8487).
-- Android: the first start of a game no longer crashes RetroArch when the core resets its controller bindings: upstream's code then saved its config.yml, to a path the core left empty, which the newer C++ library refuses. The core writes no config.yml at all now; its settings are its core options (sco8487).
 - Upstream Vita3K merged up to build 4245 (fea7c3718): threads behave as the VitaAutotests found on hardware, with one stop mechanism for them (games whose garbage collector suspends threads, such as Unity's Mono, no longer hit stubs there), memory block fixes, and std::filesystem in place of Boost.Filesystem (sco8487, Poltergeist).
+
+## October 2026
+
+- Android: the first start of a game no longer crashes RetroArch when the core resets its controller bindings: upstream's code then saved its config.yml, to a path the core left empty, which the newer C++ library refuses. The core writes no config.yml at all now; its settings are its core options (sco8487).
 - OpenGL: a title loaded a second time in the same RetroArch session shows its picture again; it ran with sound and a black screen. The texture and framebuffer the core presents a frame with were kept across contents, and the second content's first frame used them from the first content's context, which was gone: the GL error that left made every surface the renderer created fail. They are now made in each context and deleted with it (#3, Shoegzer).
 - The system firmware counts as installed only once its modules are in `vs0/sys/external/`: a `vs0` holding only `app` and `data` passed for it, so the firmware `.pup` was never installed and games that load firmware modules (Poltergeist's libfiber) were missing them (sco8487).
 - A game's `eboot.bin` opened through RetroArch's file access (Android's file picker, Samba) is turned away with a message, as its folder is: the core went on to the folder, which it cannot read there, and only found the game's files missing (sco8487).
