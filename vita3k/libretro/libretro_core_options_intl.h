@@ -1282,7 +1282,7 @@ struct retro_core_options_v2 options_ar = {
 #define VITA3K_SYS_BUTTON_INFO_0_AST NULL
 #define OPTION_VAL_0_AST NULL
 #define OPTION_VAL_1_VITA3K_SYS_BUTTON_AST NULL
-#define VITA3K_SYS_LANG_LABEL_AST NULL
+#define VITA3K_SYS_LANG_LABEL_AST "Llingua del sistema"
 #define VITA3K_SYS_LANG_INFO_0_AST NULL
 #define OPTION_VAL_0_VITA3K_SYS_LANG_AST "Xaponés"
 #define OPTION_VAL_1_VITA3K_SYS_LANG_AST NULL
@@ -1290,17 +1290,17 @@ struct retro_core_options_v2 options_ar = {
 #define OPTION_VAL_3_VITA3K_SYS_LANG_AST "Castellán"
 #define OPTION_VAL_4_VITA3K_SYS_LANG_AST "Alemán"
 #define OPTION_VAL_5_VITA3K_SYS_LANG_AST "Italianu"
-#define OPTION_VAL_6_AST NULL
+#define OPTION_VAL_6_AST "Neerlandés"
 #define OPTION_VAL_7_AST NULL
-#define OPTION_VAL_8_VITA3K_SYS_LANG_AST NULL
-#define OPTION_VAL_9_AST NULL
-#define OPTION_VAL_10_VITA3K_SYS_LANG_AST NULL
-#define OPTION_VAL_11_AST NULL
+#define OPTION_VAL_8_VITA3K_SYS_LANG_AST "Rusu"
+#define OPTION_VAL_9_AST "Coreanu"
+#define OPTION_VAL_10_VITA3K_SYS_LANG_AST "Chinu tradicional"
+#define OPTION_VAL_11_AST "Chinu simplificáu"
 #define OPTION_VAL_12_AST NULL
 #define OPTION_VAL_13_AST NULL
 #define OPTION_VAL_14_AST NULL
 #define OPTION_VAL_15_AST NULL
-#define OPTION_VAL_16_VITA3K_SYS_LANG_AST NULL
+#define OPTION_VAL_16_VITA3K_SYS_LANG_AST "Polacu"
 #define OPTION_VAL_17_AST NULL
 #define OPTION_VAL_18_AST NULL
 #define OPTION_VAL_19_AST NULL
@@ -1364,7 +1364,7 @@ struct retro_core_options_v2 options_ar = {
 #define OPTION_VAL_0_VITA3K_FRONT_CAMERA_COLOR_AST "Prietu"
 #define OPTION_VAL_16777215_AST "Blancu"
 #define OPTION_VAL_8421504_AST "Buxu"
-#define OPTION_VAL_255_AST "Coloráu"
+#define OPTION_VAL_255_AST "Bermeyu"
 #define OPTION_VAL_65280_AST "Verde"
 #define OPTION_VAL_16711680_AST "Azul"
 #define VITA3K_BACK_CAMERA_LABEL_AST NULL
@@ -4338,14 +4338,14 @@ struct retro_core_options_v2 options_bg = {
 #define CATEGORY_MODULES_LABEL_CA "Mòduls"
 #define CATEGORY_MODULES_INFO_0_CA "Els mòduls del firmware (vs0/sys/external) a carregar quan el mode (en el sistema) és automàtic i manual o només manual."
 #define CATEGORY_MSG_PREPARING_TITLE_LABEL_CA "Preparant el joc"
-#define CATEGORY_MSG_PREPARING_TITLE_INFO_0_CA NULL
+#define CATEGORY_MSG_PREPARING_TITLE_INFO_0_CA "Un pas del progrés de la càrrega. El títol significa un joc, la seva actualització i el seu DLC junts."
 #define CATEGORY_MSG_PREPARING_FIRMWARE_LABEL_CA "Preparant el firmware"
 #define CATEGORY_MSG_CLOSING_TITLE_LABEL_CA "Tancant el joc"
 #define CATEGORY_MSG_REMOVING_TITLES_LABEL_CA "Eliminant els títols"
 #define CATEGORY_MSG_MOVING_DATA_LABEL_CA "S'estan desplaçant dades"
 #define CATEGORY_MSG_MOVING_DATA_INFO_0_CA NULL
 #define CATEGORY_MSG_STORAGE_NO_SPACE_INFO_LABEL_CA NULL
-#define CATEGORY_MSG_STORAGE_NO_SPACE_MOVE_LABEL_CA NULL
+#define CATEGORY_MSG_STORAGE_NO_SPACE_MOVE_LABEL_CA "No hi ha prou espai lliure a {} per moure les dades aquí; l'emmagazetmatge està a {}."
 #define CATEGORY_MSG_STORAGE_SYSTEM_DIR_LABEL_CA "Sistema de carpetes de RetroArch"
 #define CATEGORY_MSG_STORAGE_DOWNLOAD_DIR_LABEL_CA "Carpeta de descàrregues de RetroArch"
 #define CATEGORY_MSG_CHANGING_RUN_MODE_LABEL_CA "Canviant el mode d'execució"
@@ -4360,19 +4360,19 @@ struct retro_core_options_v2 options_bg = {
 #define CATEGORY_MSG_MISSING_SYSTEM_FIRMWARE_LABEL_CA "firmware del sistema"
 #define CATEGORY_MSG_MISSING_PREINST_LABEL_CA "preginstal·lant el paquet"
 #define CATEGORY_MSG_MISSING_FONTS_LABEL_CA "tipografies"
-#define CATEGORY_MSG_FIRMWARE_MISSING_LABEL_CA NULL
+#define CATEGORY_MSG_FIRMWARE_MISSING_LABEL_CA "Falta el firmware: {}. Posa els fitxers .pup a la carpeta system/vita3k; s'instal·laran en la següent execució."
 #define CATEGORY_MSG_FIRMWARE_REGULAR_DIR_LABEL_CA "Firmware: carrega el fitxer .pup des d'un directori normal"
-#define CATEGORY_MSG_FIRMWARE_INSTALLED_ALL_LABEL_CA NULL
-#define CATEGORY_MSG_FIRMWARE_STILL_MISSING_LABEL_CA NULL
+#define CATEGORY_MSG_FIRMWARE_INSTALLED_ALL_LABEL_CA "Firmware instal·lat: les tres parts ja estan. Pots carregar un joc."
+#define CATEGORY_MSG_FIRMWARE_STILL_MISSING_LABEL_CA "Paquets de firmware instal·lats. Encara falta: {} - carrega també .pup."
 #define CATEGORY_MSG_VITAMIN_UNSUPPORTED_LABEL_CA "Els abocats Vitamin no tenen suport!"
 #define CATEGORY_MSG_NONPDRM_FAILED_LABEL_CA "La descodificació de NoNpDrm ha fallat!"
-#define CATEGORY_MSG_UPDATE_DLC_NO_LICENSE_LABEL_CA NULL
-#define CATEGORY_MSG_NO_SPACE_LABEL_CA NULL
+#define CATEGORY_MSG_UPDATE_DLC_NO_LICENSE_LABEL_CA "Aquesta actualització o contingut addicional està encriptada i falta la seva llicència (instal·la primer el joc, o afegeix el fitxer work.bin corresponent)"
+#define CATEGORY_MSG_NO_SPACE_LABEL_CA "No hi ha prou espai lliure per instal·lar: {:.1f} GiB necessaris, {:.f} GiB lliures"
 #define CATEGORY_MSG_NO_PARAM_SFO_DIR_LABEL_CA "No s'ha trobat el fitxer param.sfo a la carpeta del joc!"
 #define CATEGORY_MSG_NO_PARAM_SFO_LABEL_CA "No s'ha trobat param.sfo!"
 #define CATEGORY_MSG_GAME_INFO_FAILED_LABEL_CA "Error en llegir la informació del joc!"
 #define CATEGORY_MSG_NO_TITLE_ID_LABEL_CA "El fitxer param.sfo no és vàlid - no té title_id!"
-#define CATEGORY_MSG_GAME_NO_LICENSE_LABEL_CA NULL
+#define CATEGORY_MSG_GAME_NO_LICENSE_LABEL_CA "El joc està encriptat i falta la llicència {sce_sys/package/work.bin)"
 #define CATEGORY_MSG_INSTALL_BASE_FIRST_LABEL_CA "Cal instal·lar el joc base abans!"
 #define CATEGORY_MSG_COPY_DIR_FAILED_LABEL_CA "Error en copiar la carpeta del joc!"
 #define CATEGORY_MSG_INSTALL_FAILED_LABEL_CA "S'ha produït un error en la instal·lació!"
@@ -4381,12 +4381,12 @@ struct retro_core_options_v2 options_bg = {
 #define CATEGORY_MSG_NO_ROOM_UPDATE_LABEL_CA "No s'ha iniciat, no hi ha espai per l'actualització: {}"
 #define CATEGORY_MSG_NOT_VITA_PKG_LABEL_CA "No és un PKG de PS Vita!"
 #define CATEGORY_MSG_NOT_STARTED_LABEL_CA "No s'ha iniciat: {}"
-#define CATEGORY_MSG_PKG_NEEDS_LICENSE_LABEL_CA NULL
+#define CATEGORY_MSG_PKG_NEEDS_LICENSE_LABEL_CA "Ha fallat la instal·lació del paquet PKG! El joc necessita una llicència (zRIF o work.bin) al costat del paquet PKG - mira el registre"
 #define CATEGORY_MSG_UPDATE_INSTALLED_LABEL_CA "Actualització instal·lada. S'aplica en iniciar el joc."
 #define CATEGORY_MSG_DLC_INSTALLED_LABEL_CA "DLC instal·lat. S'aplica en iniciar el joc."
 #define CATEGORY_MSG_GAME_PATH_NOT_FOUND_LABEL_CA "No s'ha trobat la ruta del joc!"
-#define CATEGORY_MSG_FOLDER_THROUGH_VFS_LABEL_CA NULL
-#define CATEGORY_MSG_UNSUPPORTED_FORMAT_LABEL_CA NULL
+#define CATEGORY_MSG_FOLDER_THROUGH_VFS_LABEL_CA "No s'admet l'obertura d'una carpeta de jocs mitjançant el sistema d'accés a fitxers de RetroArch (selector de fitxers d'Android, Samba); carregueu el fitxer .vpk, .zip o .pkg."
+#define CATEGORY_MSG_UNSUPPORTED_FORMAT_LABEL_CA "Format no suportat! Fes servir .vpk, .zip, .pkg o una carpeta de joc"
 #define CATEGORY_MSG_OPEN_FAILED_LABEL_CA "Error en obrir el fitxer del joc!"
 #define CATEGORY_MSG_ARCHIVE_READ_FAILED_LABEL_CA "Error en llegir el fitxer del joc!"
 #define CATEGORY_MSG_ARCHIVE_NO_CONTENT_LABEL_CA "No hi ha contingut vàlid en el fitxer!"
@@ -4396,14 +4396,14 @@ struct retro_core_options_v2 options_bg = {
 #define CATEGORY_MSG_ACCOUNT_NAME_EMPTY_LABEL_CA "Un nom ha de tenir almenys un caràcter"
 #define CATEGORY_MSG_ACCOUNT_RENAMED_LABEL_CA "El compte {} ara s'anomena {}"
 #define CATEGORY_MSG_ACCOUNT_NOT_FOUND_LABEL_CA "No s'ha pogut canviar el nom: no s'ha trobat el compte"
-#define CATEGORY_MSG_ACCOUNT_NAME_ENTRY_LABEL_CA NULL
-#define CATEGORY_MSG_RESTART_NEEDED_LABEL_CA NULL
-#define CATEGORY_MSG_REMOVE_CONTENT_APPLIES_LATER_LABEL_CA NULL
+#define CATEGORY_MSG_ACCOUNT_NAME_ENTRY_LABEL_CA "Nom del compte: {}_ (Start/enter accepta, Select/Esc cancel·la)"
+#define CATEGORY_MSG_RESTART_NEEDED_LABEL_CA "Algunes opcions requereixen un contingut per aplicar-ho correctament."
+#define CATEGORY_MSG_REMOVE_CONTENT_APPLIES_LATER_LABEL_CA "Elimina contingut s'aplica si el contingut està tancat o reiniciat."
 #define CATEGORY_MSG_NO_MEMORY_MAPPING_LABEL_CA "Aquesta targeta gràfica no té assignació de memòria {}, {} està en ús"
-#define CATEGORY_MSG_BACKEND_OPTION_UNAVAILABLE_LABEL_CA NULL
-#define CATEGORY_MSG_VIDEO_DRIVER_UNAVAILABLE_LABEL_CA NULL
-#define CATEGORY_MSG_NO_VULKAN_OR_OPENGL_LABEL_CA NULL
-#define CATEGORY_MSG_NO_VULKAN_LABEL_CA NULL
+#define CATEGORY_MSG_BACKEND_OPTION_UNAVAILABLE_LABEL_CA "El motor de renderització sol·licita {0}, però RetroArch no ha pogut proporcionar el nucli {0}; s'està executant amb {1}"
+#define CATEGORY_MSG_VIDEO_DRIVER_UNAVAILABLE_LABEL_CA "El controlador de vídeo de RetroArch és {0}, però RetroArch no ha pogut proporcionar el nucli {0}; s'està executant amb {1}"
+#define CATEGORY_MSG_NO_VULKAN_OR_OPENGL_LABEL_CA "RetroArch no ha proporcionat al nucli ni Vulkan ni OpenGL 4.4. Estableix «Configuració > Controladors > Vídeo» a «vulkan» o «glcore»."
+#define CATEGORY_MSG_NO_VULKAN_LABEL_CA "RetroArch no ha proporcionat el nucli Vulkan. Estableix «Configuració > Controladors > Vídeo» a «vulkan»."
 #define VITA3K_BACKEND_RENDERER_LABEL_CA "Renderitzador"
 #define VITA3K_BACKEND_RENDERER_INFO_0_CA "Com a motor gràfic, es recomana Vulkan. L'opció «Automàtic» utilitza el controlador de vídeo de la interfície."
 #define OPTION_VAL_AUTO_CA "Automàtic"
@@ -44950,7 +44950,7 @@ struct retro_core_options_v2 options_val = {
 #define CATEGORY_INSTALL_LABEL_VN "Nội dung"
 #define CATEGORY_INSTALL_INFO_0_VN "Quản lý dữ liệu của một trò chơi cụ thể, cùng với các bản cập nhật và nội dung tải xuống."
 #define CATEGORY_REMOVE_LABEL_VN "Xóa nội dung"
-#define CATEGORY_REMOVE_INFO_0_VN "Chọn các trò chơi có dữ liệu đã cài đặt và bộ nhớ đệm cần xóa khi lõi giả lập đóng hoặc khởi động lại. Thao tác này không xóa dữ liệu trò chơi gốc."
+#define CATEGORY_REMOVE_INFO_0_VN "Chọn các trò chơi có dữ liệu đã cài đặt và bộ nhớ đệm cần xóa khi trình giả lập đóng hoặc khởi động lại. Thao tác này không xóa dữ liệu trò chơi gốc."
 #define CATEGORY_CAMERA_LABEL_VN NULL
 #define CATEGORY_CAMERA_INFO_0_VN "Hình ảnh mà camera trước và sau của Vita ghi nhận."
 #define CATEGORY_ACCOUNTS_LABEL_VN "Tài khoản"
@@ -44965,7 +44965,7 @@ struct retro_core_options_v2 options_val = {
 #define CATEGORY_MSG_CLOSING_TITLE_LABEL_VN "Đang đóng trò chơi"
 #define CATEGORY_MSG_REMOVING_TITLES_LABEL_VN "Đang xóa trò chơi"
 #define CATEGORY_MSG_MOVING_DATA_LABEL_VN "Đang di chuyển dữ liệu"
-#define CATEGORY_MSG_MOVING_DATA_INFO_0_VN "Một bước trong quá trình tải: thư mục của lõi giả lập đã được chuyển sang Vị trí lưu trữ khác, hoặc các tài khoản cùng dữ liệu lưu và thành tích của chúng, album ảnh và dữ liệu đăng ký đã được chuyển vào thư mục lưu của RetroArch."
+#define CATEGORY_MSG_MOVING_DATA_INFO_0_VN "Một bước trong quá trình tải: thư mục của trình giả lập đã được chuyển sang Vị trí lưu trữ khác, hoặc các tài khoản cùng dữ liệu lưu và thành tích của chúng, album ảnh và dữ liệu đăng ký đã được chuyển vào thư mục lưu của RetroArch."
 #define CATEGORY_MSG_STORAGE_NO_SPACE_INFO_LABEL_VN "Thư mục vita3k nằm trong thư mục hệ thống hoặc thư mục tải xuống của RetroArch. Hiện tại {} không đủ dung lượng để di chuyển toàn bộ dữ liệu, vì vậy bạn không thể chuyển sang thư mục này. Hãy xóa nội dung và khởi động lại để thử lại với ít dữ liệu hơn."
 #define CATEGORY_MSG_STORAGE_NO_SPACE_MOVE_LABEL_VN "Không đủ dung lượng trong {} để di chuyển dữ liệu đến đó; dữ liệu vẫn được lưu tại {}."
 #define CATEGORY_MSG_STORAGE_SYSTEM_DIR_LABEL_VN "Thư mục hệ thống của RetroArch"
@@ -45022,10 +45022,10 @@ struct retro_core_options_v2 options_val = {
 #define CATEGORY_MSG_RESTART_NEEDED_LABEL_VN "Một số thay đổi tùy chọn cần khởi động lại nội dung để được áp dụng hoàn toàn."
 #define CATEGORY_MSG_REMOVE_CONTENT_APPLIES_LATER_LABEL_VN "Thao tác Xóa nội dung sẽ có hiệu lực khi nội dung được đóng hoặc khởi động lại."
 #define CATEGORY_MSG_NO_MEMORY_MAPPING_LABEL_VN "Bộ xử lý đồ họa này không hỗ trợ Ánh xạ bộ nhớ {}, {} sử dụng thay thế"
-#define CATEGORY_MSG_BACKEND_OPTION_UNAVAILABLE_LABEL_VN "Trình kết xuất đồ họa phụ trợ yêu cầu {0}, nhưng RetroArch không thể cung cấp {0} cho lõi giả lập; đang chạy bằng {1}"
-#define CATEGORY_MSG_VIDEO_DRIVER_UNAVAILABLE_LABEL_VN "Trình điều khiển đồ họa của RetroArch là {0}, nhưng RetroArch không thể cung cấp {0} cho lõi giả lập; đang chạy bằng {1}"
-#define CATEGORY_MSG_NO_VULKAN_OR_OPENGL_LABEL_VN "RetroArch không cung cấp cho lõi giả lập Vulkan hoặc OpenGL 4.4. Hãy đặt Cài đặt > Trình điều khiển > Đồ họa thành vulkan hoặc glcore."
-#define CATEGORY_MSG_NO_VULKAN_LABEL_VN "RetroArch không cung cấp Vulkan cho lõi giả lập. Hãy đặt Cài đặt > Trình điều khiển > Đồ họa thành vulkan."
+#define CATEGORY_MSG_BACKEND_OPTION_UNAVAILABLE_LABEL_VN "Trình kết xuất đồ họa phụ trợ yêu cầu {0}, nhưng RetroArch không thể cung cấp {0} cho trình giả lập; đang chạy bằng {1}"
+#define CATEGORY_MSG_VIDEO_DRIVER_UNAVAILABLE_LABEL_VN "Trình điều khiển đồ họa của RetroArch là {0}, nhưng RetroArch không thể cung cấp {0} cho trình giả lập; đang chạy bằng {1}"
+#define CATEGORY_MSG_NO_VULKAN_OR_OPENGL_LABEL_VN "RetroArch không cung cấp cho trình giả lập Vulkan hoặc OpenGL 4.4. Hãy đặt Cài đặt > Trình điều khiển > Đồ họa thành vulkan hoặc glcore."
+#define CATEGORY_MSG_NO_VULKAN_LABEL_VN "RetroArch không cung cấp Vulkan cho trình giả lập. Hãy đặt Cài đặt > Trình điều khiển > Đồ họa thành vulkan."
 #define VITA3K_BACKEND_RENDERER_LABEL_VN "Bộ Dựng hình đồ họa"
 #define VITA3K_BACKEND_RENDERER_INFO_0_VN "Bộ xử lý đồ họa, khuyến nghị sử dụng Vulkan. Tự động sử dụng trình điều khiển hình ảnh của giao diện chính."
 #define OPTION_VAL_AUTO_VN "Tự động"
@@ -45057,7 +45057,7 @@ struct retro_core_options_v2 options_val = {
 #define VITA3K_CPU_OPT_LABEL_VN "Tối ưu hóa CPU (biên dịch tức thời Dynarmic)"
 #define VITA3K_CPU_OPT_INFO_0_VN "Bật biên dịch tức thời Dynarmic để mô phỏng CPU nhanh hơn."
 #define VITA3K_PKG_MODE_LABEL_VN "Chế độ chạy"
-#define VITA3K_PKG_MODE_INFO_0_VN "Cách một trò chơi, các bản cập nhật và nội dung tải xuống của trò chơi (DLC) được chạy. Mặc định cho phép sử dụng các bản cập nhật và nội dung tải xuống trong thư mục của trò chơi. Chúng cũng có thể được nạp từ nơi khác, thao tác này sẽ cài đặt chúng bất kể chế độ chạy nào.\n\nTrực tiếp: Chạy trực tiếp từ phương tiện lưu trữ gốc.\nTrực tiếp kèm bộ nhớ đệm: Giống như chế độ Trực tiếp, nhưng lõi giả lập lưu tạm dữ liệu đọc vào bộ nhớ lưu trữ cục bộ. Điều này giúp cải thiện hiệu suất trong một số trường hợp, chẳng hạn khi truy cập phương tiện lưu trữ qua mạng có độ trễ cao.\nĐã cài đặt: Cài đặt phương tiện lưu trữ gốc khi được nạp lần đầu, sau đó chạy trò chơi từ bộ nhớ lưu trữ cục bộ."
+#define VITA3K_PKG_MODE_INFO_0_VN "Cách một trò chơi, các bản cập nhật và nội dung tải xuống của trò chơi (DLC) được chạy. Mặc định cho phép sử dụng các bản cập nhật và nội dung tải xuống trong thư mục của trò chơi. Chúng cũng có thể được nạp từ nơi khác, thao tác này sẽ cài đặt chúng bất kể chế độ chạy nào.\n\nTrực tiếp: Chạy trực tiếp từ phương tiện lưu trữ gốc.\nTrực tiếp kèm bộ nhớ đệm: Giống như chế độ Trực tiếp, nhưng trình giả lập lưu tạm dữ liệu đọc vào bộ nhớ lưu trữ cục bộ. Điều này giúp cải thiện hiệu suất trong một số trường hợp, chẳng hạn khi truy cập phương tiện lưu trữ qua mạng có độ trễ cao.\nĐã cài đặt: Cài đặt phương tiện lưu trữ gốc khi được nạp lần đầu, sau đó chạy trò chơi từ bộ nhớ lưu trữ cục bộ."
 #define OPTION_VAL_RUN_VN "Trực tiếp"
 #define OPTION_VAL_CACHE_VN "Trực tiếp kèm bộ nhớ đệm"
 #define OPTION_VAL_INSTALL_VN "Đã cài đặt"
