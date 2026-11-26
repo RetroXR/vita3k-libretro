@@ -4343,8 +4343,8 @@ struct retro_core_options_v2 options_bg = {
 #define CATEGORY_MSG_CLOSING_TITLE_LABEL_CA "Tancant el joc"
 #define CATEGORY_MSG_REMOVING_TITLES_LABEL_CA "Eliminant els títols"
 #define CATEGORY_MSG_MOVING_DATA_LABEL_CA "S'estan desplaçant dades"
-#define CATEGORY_MSG_MOVING_DATA_INFO_0_CA NULL
-#define CATEGORY_MSG_STORAGE_NO_SPACE_INFO_LABEL_CA NULL
+#define CATEGORY_MSG_MOVING_DATA_INFO_0_CA "Un pas del procés de càrrega: el directori del nucli s'ha mogut a l'altra ubicació d'emmagatzematge, o bé els comptes —juntament amb les seves partides desades i els trofeus—, l'àlbum de fotos i el registre s'han mogut al directori de dades desades de RetroArch."
+#define CATEGORY_MSG_STORAGE_NO_SPACE_INFO_LABEL_CA "El directori vita3k es troba al directori «system» o al directori de descàrregues de RetroArch. Actualment, {} no disposa de prou espai per moure totes les dades, per la qual cosa no és possible fer el canvi. Elimina contingut i reinicia per tornar-ho a intentar amb menys dades."
 #define CATEGORY_MSG_STORAGE_NO_SPACE_MOVE_LABEL_CA "No hi ha prou espai lliure a {} per moure les dades aquí; l'emmagazetmatge està a {}."
 #define CATEGORY_MSG_STORAGE_SYSTEM_DIR_LABEL_CA "Sistema de carpetes de RetroArch"
 #define CATEGORY_MSG_STORAGE_DOWNLOAD_DIR_LABEL_CA "Carpeta de descàrregues de RetroArch"
@@ -4464,7 +4464,7 @@ struct retro_core_options_v2 options_bg = {
 #define OPTION_VAL_TROPHIES_CA "Només els trofeus"
 #define OPTION_VAL_BOTH_CA "Ambdues"
 #define VITA3K_STORAGE_LIMIT_LABEL_CA "Límit de l'emmagatzematge"
-#define VITA3K_STORAGE_LIMIT_INFO_0_CA NULL
+#define VITA3K_STORAGE_LIMIT_INFO_0_CA "Estableix el límit d'emmagatzematge per a tots els títols. Quan un títol nou supera aquest límit, el sistema elimina automàticament els títols reproduïts menys recentment, garantint que mai no esborri el títol actual (només les partides desades o els trofeus si l'opció per suprimir-los està activada)."
 #define OPTION_VAL_5_CA NULL
 #define OPTION_VAL_10_CA NULL
 #define OPTION_VAL_20_CA NULL
@@ -4474,7 +4474,7 @@ struct retro_core_options_v2 options_bg = {
 #define VITA3K_CONTENT_SUBDIRS_LABEL_CA "Inclou les subcarpetes"
 #define VITA3K_CONTENT_SUBDIRS_INFO_0_CA "Activat: Carrega actualitzacions i contingut descarregable de la carpeta del títol i de les subcarpetes.\nDesactivat: Només carrega actualitzacions i contingut descarregable de la carpeta del títol."
 #define VITA3K_STORAGE_LOCATION_LABEL_CA "Ubicació de l'emmagatzematge"
-#define VITA3K_STORAGE_LOCATION_INFO_0_CA NULL
+#define VITA3K_STORAGE_LOCATION_INFO_0_CA "El directori `vita3k` es troba al directori `system` o al directori `downloads` de RetroArch. Si l'usuari té el directori `downloads` en un emmagatzematge remot, més gran o més ràpid, pot canviar la configuració per utilitzar-lo. Els fitxers `.pup` del microprogramari (firmware) i les imatges de la càmera es continuen llegint des de `system/vita3k`."
 #define OPTION_VAL_SYSTEM_CA "Carpeta del sistema"
 #define OPTION_VAL_DOWNLOADS_CA "Descarrega el directori"
 #define VITA3K_PSTV_MODE_LABEL_CA "Mode PS TV"
@@ -21429,13 +21429,13 @@ struct retro_core_options_v2 options_gl = {
 #define CATEGORY_AUDIO_INFO_0_HE NULL
 #define CATEGORY_NETWORK_LABEL_HE "רשת"
 #define CATEGORY_NETWORK_INFO_0_HE NULL
-#define CATEGORY_INSTALL_LABEL_HE NULL
+#define CATEGORY_INSTALL_LABEL_HE "תוכן"
 #define CATEGORY_INSTALL_INFO_0_HE NULL
 #define CATEGORY_REMOVE_LABEL_HE NULL
 #define CATEGORY_REMOVE_INFO_0_HE NULL
 #define CATEGORY_CAMERA_LABEL_HE "מצלמה"
 #define CATEGORY_CAMERA_INFO_0_HE NULL
-#define CATEGORY_ACCOUNTS_LABEL_HE NULL
+#define CATEGORY_ACCOUNTS_LABEL_HE "חשבונות"
 #define CATEGORY_ACCOUNTS_INFO_0_HE NULL
 #define CATEGORY_TROPHIES_LABEL_HE NULL
 #define CATEGORY_TROPHIES_INFO_0_HE NULL
@@ -21510,7 +21510,7 @@ struct retro_core_options_v2 options_gl = {
 #define CATEGORY_MSG_NO_VULKAN_LABEL_HE NULL
 #define VITA3K_BACKEND_RENDERER_LABEL_HE NULL
 #define VITA3K_BACKEND_RENDERER_INFO_0_HE NULL
-#define OPTION_VAL_AUTO_HE NULL
+#define OPTION_VAL_AUTO_HE "אוטומטי"
 #define OPTION_VAL_VULKAN_HE NULL
 #define OPTION_VAL_OPENGL_HE NULL
 #define VITA3K_RESOLUTION_MULTIPLIER_LABEL_HE NULL
@@ -21545,7 +21545,7 @@ struct retro_core_options_v2 options_gl = {
 #define OPTION_VAL_INSTALL_HE NULL
 #define VITA3K_TROPHY_SHOW_LABEL_HE NULL
 #define VITA3K_TROPHY_SHOW_INFO_0_HE NULL
-#define OPTION_VAL_ALL_HE NULL
+#define OPTION_VAL_ALL_HE "הכול"
 #define OPTION_VAL_EARNED_HE NULL
 #define OPTION_VAL_UNEARNED_HE NULL
 #define VITA3K_TROPHY_GRADE_LABEL_HE NULL
@@ -21563,7 +21563,7 @@ struct retro_core_options_v2 options_gl = {
 #define OPTION_VAL_DATE_HE NULL
 #define VITA3K_REMOVE_USER_DATA_LABEL_HE NULL
 #define VITA3K_REMOVE_USER_DATA_INFO_0_HE NULL
-#define OPTION_VAL_NO_HE NULL
+#define OPTION_VAL_NO_HE "לא"
 #define OPTION_VAL_SAVES_HE NULL
 #define OPTION_VAL_TROPHIES_HE NULL
 #define OPTION_VAL_BOTH_HE NULL
@@ -21586,7 +21586,7 @@ struct retro_core_options_v2 options_gl = {
 #define VITA3K_MODULES_MODE_LABEL_HE NULL
 #define VITA3K_MODULES_MODE_INFO_0_HE NULL
 #define OPTION_VAL_1_VITA3K_MODULES_MODE_HE NULL
-#define OPTION_VAL_2_VITA3K_MODULES_MODE_HE NULL
+#define OPTION_VAL_2_VITA3K_MODULES_MODE_HE "ידני"
 #define VITA3K_FPS_HACK_LABEL_HE NULL
 #define VITA3K_FPS_HACK_INFO_0_HE NULL
 #define VITA3K_SYS_BUTTON_LABEL_HE NULL
@@ -21675,9 +21675,9 @@ struct retro_core_options_v2 options_gl = {
 #define OPTION_VAL_0_VITA3K_FRONT_CAMERA_COLOR_HE NULL
 #define OPTION_VAL_16777215_HE NULL
 #define OPTION_VAL_8421504_HE NULL
-#define OPTION_VAL_255_HE NULL
-#define OPTION_VAL_65280_HE NULL
-#define OPTION_VAL_16711680_HE NULL
+#define OPTION_VAL_255_HE "אדום"
+#define OPTION_VAL_65280_HE "ירוק"
+#define OPTION_VAL_16711680_HE "כחול"
 #define VITA3K_BACK_CAMERA_LABEL_HE NULL
 #define VITA3K_BACK_CAMERA_INFO_0_HE NULL
 #define VITA3K_BACK_CAMERA_COLOR_LABEL_HE NULL
@@ -25877,10 +25877,10 @@ struct retro_core_options_v2 options_id = {
 #define OPTION_VAL_3_VITA3K_SYS_LANG_IT "Spagnolo"
 #define OPTION_VAL_4_VITA3K_SYS_LANG_IT "Tedesco"
 #define OPTION_VAL_5_VITA3K_SYS_LANG_IT "Italiano"
-#define OPTION_VAL_6_IT NULL
+#define OPTION_VAL_6_IT "Olandese"
 #define OPTION_VAL_7_IT NULL
-#define OPTION_VAL_8_VITA3K_SYS_LANG_IT NULL
-#define OPTION_VAL_9_IT NULL
+#define OPTION_VAL_8_VITA3K_SYS_LANG_IT "Russo"
+#define OPTION_VAL_9_IT "Coreano"
 #define OPTION_VAL_10_VITA3K_SYS_LANG_IT NULL
 #define OPTION_VAL_11_IT NULL
 #define OPTION_VAL_12_IT NULL
@@ -45102,7 +45102,7 @@ struct retro_core_options_v2 options_val = {
 #define VITA3K_PSTV_MODE_LABEL_VN "Chế độ máy chơi game PlayStation TV"
 #define VITA3K_PSTV_MODE_INFO_0_VN "Mô phỏng máy PlayStation TV thay vì máy PS Vita."
 #define VITA3K_MODULES_MODE_LABEL_VN "Chế độ mô-đun"
-#define VITA3K_MODULES_MODE_INFO_0_VN "Cách nạp mô-đun hệ thống. Tự động: sử dụng phần triển khai riêng của lõi và các mô-đun phần mềm hệ thống mà lõi xác định là cần thiết. Tự động và thủ công: nạp các mô-đun trên cùng những mô-đun được bật trong mục Mô-đun. Thủ công: chỉ nạp các mô-đun được bật trong mục Mô-đun. Khuyến nghị sử dụng chế độ Tự động."
+#define VITA3K_MODULES_MODE_INFO_0_VN "Cách nạp mô-đun hệ thống. Tự động: sử dụng phần triển khai riêng của trình giả lập và các mô-đun phần mềm hệ thống mà trình giả lập xác định là cần thiết. Tự động và thủ công: nạp các mô-đun trên cùng những mô-đun được bật trong mục Mô-đun. Thủ công: chỉ nạp các mô-đun được bật trong mục Mô-đun. Khuyến nghị sử dụng chế độ Tự động."
 #define OPTION_VAL_1_VITA3K_MODULES_MODE_VN "Tự động và Thủ công"
 #define OPTION_VAL_2_VITA3K_MODULES_MODE_VN "Thủ công"
 #define VITA3K_FPS_HACK_LABEL_VN "Hack tốc độ khung hình (30 lên 60)"
