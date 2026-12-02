@@ -3819,6 +3819,15 @@ static void read_core_options() {
     read_core_option("vita3k_sys_button", "1", [](const char *value) {
         libretro.cfg->sys_button = parse_int_option(value, 1);
     });
+
+    read_core_option("vita3k_rear_touch", "l2", [](const char *value) {
+        const bool port2 = std::strcmp(value, "pointer_port2") == 0;
+        std::lock_guard<std::mutex> lock(libretro.input.mutex);
+        if (port2 != libretro.input.rear_touch_port2)
+            lr_log(RETRO_LOG_WARN, "Rear touchpad: %s
+", port2 ? "port 2's pointer (front: port 1's)" : "port 1's pointer while L2 is held");
+        libretro.input.rear_touch_port2 = port2;
+    });
     
     read_core_option("vita3k_modules_mode", "0", [](const char *value) {
         int mode = parse_int_option(value, 0);

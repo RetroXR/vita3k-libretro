@@ -4,6 +4,7 @@ What changed in the libretro core of this fork, newest first. Changes that come 
 
 ## December 2026
 
+- New option Rear Touchpad (Input): L2 + Touch (default, as before: the pointer touches the rear touchpad while L2 is held) or Second Pointer (Port 2): port 2's pointer is the rear touchpad and port 1's the front touch screen, both at once, and L2 is only a button, for a frontend with a pointer on each port (RetroXR, whose Vita has a hand on each). A touch's points are now every pressed pointer index, not those up to the first unpressed one: a second finger stayed down only while the first did.
 - Merged upstream Vita3K v0.2.1 build 4492 (commit b223c9b48). The vblank now wakes the display waits through a kernel event as upstream's does; retro_run still drives one native vblank a frame, through the same step upstream's sync thread takes (touch and motion sampling, cheats, the paused redraw at 30 fps). Loading and starting a title now go through upstream's own load_app and run_app, which bring its game patches, the two kernel modules every title loads, the SELF's access level and the cheats; the core's copy of them had fallen behind. FPS Hack (30 to 60) is gone, as upstream replaced it with a per-game vblank rate, which a core paced by RetroArch at the declared 60 fps has no use for yet.
 
 ## November 2026

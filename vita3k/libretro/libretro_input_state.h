@@ -55,6 +55,10 @@ struct LibretroInputState {
     bool has_motion = false;
     bool motion_enabled = false;
     bool supports_bitmasks = false;
+    // Rear Touch (vita3k_rear_touch): false, the touches of port 0's pointer go to the rear touchpad
+    // while L2 is held on port 0; true, the rear touchpad is port 1's pointer and the front port 0's,
+    // both at once, L2 only a button
+    bool rear_touch_port2 = false;
 };
 
 extern LibretroInputState &libretro_input_state();

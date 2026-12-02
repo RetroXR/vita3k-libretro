@@ -75,6 +75,7 @@ struct retro_core_option_v2_category option_cats_us[] = {
     { "gpu", "GPU", "Graphics rendering options." },
     { "cpu", "CPU", "CPU emulation options." },
     { "system", "System", "System emulation options." },
+    { "input", "Input", "How the touch screen and the rear touchpad are reached." },
     { "audio", "Audio", "Audio output options." },
     { "network", "Network", "Network options." },
     { "install", "Content", "Manage data for a given title, as well as any updates and downloadable content." },
@@ -476,6 +477,20 @@ struct retro_core_option_v2_definition option_defs_us[] = {
             { NULL, NULL },
         },
         "1"
+    },
+    {
+        "vita3k_rear_touch",
+        "Rear Touchpad",
+        NULL,
+        "How the rear touchpad is touched. L2 + Touch: the pointer touches the rear touchpad while L2 is held, and the front touch screen otherwise. Second Pointer (Port 2): the pointer of port 2 is the rear touchpad and the one of port 1 the front touch screen, both at once, and L2 is only a button; for a frontend that has a pointer on each port.",
+        NULL,
+        "input",
+        {
+            { "l2", "L2 + Touch" },
+            { "pointer_port2", "Second Pointer (Port 2)" },
+            { NULL, NULL },
+        },
+        "l2"
     },
     {
         "vita3k_sys_lang",

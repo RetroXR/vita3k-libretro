@@ -43,10 +43,13 @@ The core renders with Vulkan (1.1 or later) on RetroArch's own device, or with O
 
 The pad is the Vita's buttons and sticks. Games that use the gyroscope and accelerometer (Gravity Rush, for one) get them from RetroArch's sensor interface wherever RetroArch has sensors to give: on Android devices and with controllers whose driver reports them. Elsewhere they get no motion.
 
+The front touch screen is RetroArch's pointer (a mouse or a touch screen). The rear touchpad, as Rear Touchpad (Input) says: with L2 + Touch (the default) the pointer touches the rear touchpad while L2 is held, and the front otherwise; with Second Pointer (Port 2), for a frontend with a pointer on each port, port 2's pointer is the rear touchpad and port 1's the front, both at once, and L2 is only a button.
+
 ## Core options
 
 - **GPU**: renderer (Automatic follows RetroArch's video driver), internal resolution, anisotropic filtering, the shader compile overlay, surface sync; for Vulkan only, and hidden while the content runs on OpenGL: asynchronous pipeline compilation, memory mapping, high-accuracy rendering. Filtering is left to RetroArch's video settings and shaders.
 - **CPU**: CPU optimizations.
+- **Input**: Rear Touchpad (L2 + Touch, or Second Pointer (Port 2)), as under Controls.
 - **System**: Storage Location (the core's folder with the Vita's storage, installs and caches, the accounts with their saves and trophies, the photo album and the registry being in RetroArch's save directory: `system/vita3k/`, or `vita3k/` in RetroArch's download directory (Settings > Directory > Downloads), from the next start or reset, the data moved over then, and offered only where it all fits; the `.pup` files and camera images stay in `system/vita3k/`), PS TV mode, modules mode, confirm button, system language, date format, time format, file loading delay. The date and time are the host's, as in standalone Vita3K.
 - **Modules**: the firmware's modules (`vs0/sys/external`), each on or off, loaded when Modules Mode (in System) is Auto & Manual or Manual; listed only then. Saved per game with RetroArch's game options, as upstream keeps them per game.
 - **Audio**: volume, NGS audio engine.

@@ -105,6 +105,35 @@ static void add_port_descriptors(std::vector<retro_input_descriptor> &desc, unsi
     desc.push_back({ port, RETRO_DEVICE_ANALOG, RETRO_DEVICE_INDEX_ANALOG_RIGHT, RETRO_DEVICE_ID_ANALOG_Y, "Right Stick Y" });
 }
 
+// The pressed points of one port's pointer, in the touch panel's units: the
+// front 1920 x 1088, the rear its active rows 108-889 of them. A point not
+// pressed is skipped, not taken as the end of the list, so a second finger
+// stays down when the first lifts.
+static uint32_t read_touch_points(unsigned port, bool rear, LibretroInputState::TouchPoint (&points)[LIBRETRO_MAX_TOUCH_POINTS]) {
+    uint32_t count = 0;
+    for (uint32_t idx = 0; idx < LIBRETRO_MAX_TOUCH_POINTS; idx++) {
+        if (!libretro.input_state_cb(port, RETRO_DEVICE_POINTER, idx, RETRO_DEVICE_ID_POINTER_PRESSED))
+            continue;
+
+        const int16_t ptr_x = libretro.input_state_cb(port, RETRO_DEVICE_POINTER, idx, RETRO_DEVICE_ID_POINTER_X);
+        const int16_t ptr_y = libretro.input_state_cb(port, RETRO_DEVICE_POINTER, idx, RETRO_DEVICE_ID_POINTER_Y);
+
+        const float norm_x = (static_cast<float>(ptr_x) + 0x7FFF) / (2.0f * 0x7FFF);
+        const float norm_y = (static_cast<float>(ptr_y) + 0x7FFF) / (2.0f * 0x7FFF);
+
+        auto &point = points[count];
+        point.x = static_cast<int16_t>(std::clamp(norm_x * 1920.0f, 0.0f, 1919.0f));
+        if (rear)
+            point.y = static_cast<int16_t>(std::clamp(108.0f + norm_y * 781.0f, 108.0f, 889.0f));
+        else
+            point.y = static_cast<int16_t>(std::clamp(norm_y * 1088.0f, 0.0f, 1087.0f));
+        point.id = static_cast<uint8_t>(idx % 128);
+        point.active = true;
+        count++;
+    }
+    return count;
+}
+
 void libretro_init_input_descriptors() {
     std::vector<retro_input_descriptor> desc;
 
@@ -115,6 +144,10 @@ void libretro_init_input_descriptors() {
     desc.push_back({ 0, RETRO_DEVICE_POINTER, 0, RETRO_DEVICE_ID_POINTER_Y, "Touch Y" });
     desc.push_back({ 0, RETRO_DEVICE_POINTER, 0, RETRO_DEVICE_ID_POINTER_PRESSED, "Touch Pressed" });
     desc.push_back({ 0, RETRO_DEVICE_POINTER, 0, RETRO_DEVICE_ID_POINTER_COUNT, "Touch Count" });
+    // Rear Touchpad set to Second Pointer (Port 2)
+    desc.push_back({ 1, RETRO_DEVICE_POINTER, 0, RETRO_DEVICE_ID_POINTER_X, "Rear Touch X" });
+    desc.push_back({ 1, RETRO_DEVICE_POINTER, 0, RETRO_DEVICE_ID_POINTER_Y, "Rear Touch Y" });
+    desc.push_back({ 1, RETRO_DEVICE_POINTER, 0, RETRO_DEVICE_ID_POINTER_PRESSED, "Rear Touch Pressed" });
 
     desc.push_back({ 0, 0, 0, 0, NULL });
 
@@ -162,33 +195,25 @@ void libretro_poll_input() {
     for (unsigned p = 0; p < LIBRETRO_MAX_PORTS; p++)
         poll_port(p, port_data[p], inp.supports_bitmasks);
 
-    // L2 = rear touchpad modifier
-    bool rear_modifier = !!(port_data[0].buttons & SCE_CTRL_L2);
+    bool rear_port2;
+    {
+        std::lock_guard<std::mutex> lock(inp.mutex);
+        rear_port2 = inp.rear_touch_port2;
+    }
 
-    uint32_t touch_count = 0;
-    LibretroInputState::TouchPoint touch_points[LIBRETRO_MAX_TOUCH_POINTS] = {};
-
-    for (uint32_t idx = 0; idx < LIBRETRO_MAX_TOUCH_POINTS; idx++) {
-        int16_t pressed = libretro.input_state_cb(0, RETRO_DEVICE_POINTER, idx, RETRO_DEVICE_ID_POINTER_PRESSED);
-        if (!pressed)
-            break;
-
-        int16_t ptr_x = libretro.input_state_cb(0, RETRO_DEVICE_POINTER, idx, RETRO_DEVICE_ID_POINTER_X);
-        int16_t ptr_y = libretro.input_state_cb(0, RETRO_DEVICE_POINTER, idx, RETRO_DEVICE_ID_POINTER_Y);
-
-        float norm_x = (static_cast<float>(ptr_x) + 0x7FFF) / (2.0f * 0x7FFF);
-        float norm_y = (static_cast<float>(ptr_y) + 0x7FFF) / (2.0f * 0x7FFF);
-
-        if (rear_modifier) {
-            touch_points[touch_count].x = static_cast<int16_t>(std::clamp(norm_x * 1920.0f, 0.0f, 1919.0f));
-            touch_points[touch_count].y = static_cast<int16_t>(std::clamp(108.0f + norm_y * 781.0f, 108.0f, 889.0f));
-        } else {
-            touch_points[touch_count].x = static_cast<int16_t>(std::clamp(norm_x * 1920.0f, 0.0f, 1919.0f));
-            touch_points[touch_count].y = static_cast<int16_t>(std::clamp(norm_y * 1088.0f, 0.0f, 1087.0f));
-        }
-        touch_points[touch_count].id = static_cast<uint8_t>(idx % 128);
-        touch_points[touch_count].active = true;
-        touch_count++;
+    LibretroInputState::TouchPoint front_points[LIBRETRO_MAX_TOUCH_POINTS] = {};
+    LibretroInputState::TouchPoint back_points[LIBRETRO_MAX_TOUCH_POINTS] = {};
+    uint32_t front_count = 0;
+    uint32_t back_count = 0;
+    if (rear_port2) {
+        // Each pad its own pointer: the front port 0's, the rear port 1's
+        front_count = read_touch_points(0, false, front_points);
+        back_count = read_touch_points(1, true, back_points);
+    } else if (port_data[0].buttons & SCE_CTRL_L2) {
+        // L2 = rear touchpad modifier
+        back_count = read_touch_points(0, true, back_points);
+    } else {
+        front_count = read_touch_points(0, false, front_points);
     }
 
     float ax = 0.0f, ay = 0.0f, az = -1.0f;
@@ -217,15 +242,10 @@ void libretro_poll_input() {
 
         memcpy(inp.ports, port_data, sizeof(port_data));
 
-        if (rear_modifier) {
-            inp.front_touch_count = 0;
-            memcpy(inp.back_touch, touch_points, sizeof(touch_points));
-            inp.back_touch_count = touch_count;
-        } else {
-            memcpy(inp.front_touch, touch_points, sizeof(touch_points));
-            inp.front_touch_count = touch_count;
-            inp.back_touch_count = 0;
-        }
+        memcpy(inp.front_touch, front_points, sizeof(front_points));
+        inp.front_touch_count = front_count;
+        memcpy(inp.back_touch, back_points, sizeof(back_points));
+        inp.back_touch_count = back_count;
 
         inp.accel_x = ax;
         inp.accel_y = ay;
