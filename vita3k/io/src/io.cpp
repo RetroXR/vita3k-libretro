@@ -1891,7 +1891,7 @@ SceUID read_dir(IOState &io, const SceUID fd, SceIoDirent *dent, const fs::path 
         } while (d_name_utf8 == "." || d_name_utf8 == "..");
     }
     if (!extra_name.empty()) {
-        dent->d_name[extra_name.copy(dent->d_name, sizeof(dent->d_name) - 1)] = ' ';
+        dent->d_name[extra_name.copy(dent->d_name, sizeof(dent->d_name) - 1)] = '\0';
         const auto file_path = std::string(dir->get_vita_loc()) + '/' + extra_name;
         if (stat_file(io, file_path.c_str(), &dent->d_stat, vita_fs_path, export_name) < 0)
             return IO_ERROR(SCE_ERROR_ERRNO_EMFILE);
