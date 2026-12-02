@@ -3824,8 +3824,7 @@ static void read_core_options() {
         const bool port2 = std::strcmp(value, "pointer_port2") == 0;
         std::lock_guard<std::mutex> lock(libretro.input.mutex);
         if (port2 != libretro.input.rear_touch_port2)
-            lr_log(RETRO_LOG_WARN, "Rear touchpad: %s
-", port2 ? "port 2's pointer (front: port 1's)" : "port 1's pointer while L2 is held");
+            lr_log(RETRO_LOG_WARN, "Rear touchpad: %s\n", port2 ?"port 2's pointer (front: port 1's)" : "port 1's pointer while L2 is held");
         libretro.input.rear_touch_port2 = port2;
     });
     
