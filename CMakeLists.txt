@@ -44,13 +44,13 @@ if(ANDROID)
 		set(CMAKE_CXX_VISIBILITY_PRESET hidden)
 		set(CMAKE_VISIBILITY_INLINES_HIDDEN 1)
 	endif()
-else()
-	if((ARCHITECTURE STREQUAL "x86_64") OR APPLE)
-		# Off: a core with it needs discord_game_sdk.dll beside it, and
-		# RetroArch then fails to open it ("The specified module could not
-		# be found", nanitaro #6); the buildbot's script had it off already
-		option(USE_DISCORD_RICH_PRESENCE "Build Vita3K with Discord Rich Presence" OFF)
-	endif()
+endif()
+
+if(((WIN32 OR CMAKE_SYSTEM_NAME STREQUAL "Linux") AND ARCHITECTURE STREQUAL "x86_64") OR CMAKE_SYSTEM_NAME STREQUAL "Darwin")
+	# Off: a core with it needs discord_game_sdk.dll beside it, and
+	# RetroArch then fails to open it ("The specified module could not
+	# be found", nanitaro #6); the buildbot's script had it off already
+	option(USE_DISCORD_RICH_PRESENCE "Build Vita3K with Discord Rich Presence" OFF)
 endif()
 
 option(FORCE_BUILD_OPENSSL_MAC OFF)
@@ -139,6 +139,16 @@ macro(get_boost)
 endmacro(get_boost)
 
 get_boost()
+
+option(VITA3K_USE_SYSTEM_SDL "Use the SDL3 version in the system instead of building the one included with Vita3K" OFF)
+
+if(VITA3K_USE_SYSTEM_SDL)
+	find_package(SDL3 3.4 REQUIRED CONFIG)
+endif()
+
+if(APPLE)
+	option(VITA3K_USE_SYSTEM_MOLTENVK "Use the MoltenVK version in the system instead of downloading the prebuilt one" OFF)
+endif()
 
 if(WIN32)
 	add_compile_definitions("_SILENCE_ALL_CXX17_DEPRECATION_WARNINGS" "_CRT_SECURE_NO_WARNINGS" "NOMINMAX")

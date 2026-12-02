@@ -464,20 +464,6 @@ struct retro_core_option_v2_definition option_defs_us[] = {
         "0"
     },
     {
-        "vita3k_fps_hack",
-        "FPS Hack (30 to 60)",
-        NULL,
-        "Attempt to run 30fps-locked games at 60fps. May cause issues.",
-        NULL,
-        "system",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL },
-        },
-        "disabled"
-    },
-    {
         "vita3k_sys_button",
         "Confirm Button",
         NULL,

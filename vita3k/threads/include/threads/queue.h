@@ -77,18 +77,25 @@ public:
         return std::make_unique<T>(item);
     }
 
-    void push(const T &item) {
+    bool push(const T &item) {
         {
             std::unique_lock<std::mutex> mlock(mutex_);
-            while (!aborted && queue_.size() == maxPendingCount_) {
+            while (!aborted && queue_.size() >= maxPendingCount_) {
                 cond_.wait(mlock);
             }
             if (aborted) {
-                return;
+                return false;
             }
             queue_.push(item);
         }
         condempty_.notify_one();
+        return true;
+    }
+
+    bool wait_space() {
+        std::unique_lock<std::mutex> mlock(mutex_);
+        cond_.wait(mlock, [&]() { return aborted || queue_.size() < maxPendingCount_; });
+        return !aborted;
     }
 
     size_t size() {
@@ -107,6 +114,16 @@ public:
 
     bool is_aborted() const {
         return aborted.load(std::memory_order_relaxed);
+    }
+
+    std::queue<T> take_all() {
+        std::queue<T> items;
+        {
+            std::unique_lock<std::mutex> mlock(mutex_);
+            std::swap(queue_, items);
+        }
+        cond_.notify_all();
+        return items;
     }
 
     void reset() {

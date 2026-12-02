@@ -301,6 +301,8 @@ GLenum translate_internal_format(SceGxmTextureBaseFormat base_format) {
     case SCE_GXM_TEXTURE_BASE_FORMAT_U2U10U10U10:
         return GL_RGB10_A2;
     case SCE_GXM_TEXTURE_BASE_FORMAT_F16F16F16F16:
+    // not supported by modern GPUs, the texture cache converts it
+    case SCE_GXM_TEXTURE_BASE_FORMAT_U2F10F10F10:
         return GL_RGBA16F;
     case SCE_GXM_TEXTURE_BASE_FORMAT_U16U16U16U16:
         return GL_RGBA16;
@@ -312,8 +314,11 @@ GLenum translate_internal_format(SceGxmTextureBaseFormat base_format) {
     case SCE_GXM_TEXTURE_BASE_FORMAT_PVRTII4BPP:
     case SCE_GXM_TEXTURE_BASE_FORMAT_P4:
     case SCE_GXM_TEXTURE_BASE_FORMAT_P8:
-    case SCE_GXM_TEXTURE_BASE_FORMAT_U2F10F10F10:
         return GL_RGBA;
+
+    // ETC1 is a subset of ETC2, which is what the GPU is given
+    case SCE_GXM_TEXTURE_BASE_FORMAT_ETC1:
+        return GL_COMPRESSED_RGB8_ETC2;
 
     case SCE_GXM_TEXTURE_BASE_FORMAT_UBC1:
         return GL_COMPRESSED_RGBA_S3TC_DXT1_EXT;
@@ -379,8 +384,8 @@ GLenum translate_format(SceGxmTextureBaseFormat base_format) {
     case SCE_GXM_TEXTURE_BASE_FORMAT_U16U16:
     case SCE_GXM_TEXTURE_BASE_FORMAT_S16S16:
     case SCE_GXM_TEXTURE_BASE_FORMAT_F16F16:
-        return GL_RG;
     case SCE_GXM_TEXTURE_BASE_FORMAT_F32F32:
+        return GL_RG;
     case SCE_GXM_TEXTURE_BASE_FORMAT_U32U32:
         return GL_RG_INTEGER;
 
@@ -421,6 +426,10 @@ GLenum translate_format(SceGxmTextureBaseFormat base_format) {
     case SCE_GXM_TEXTURE_BASE_FORMAT_YUV420P3:
     case SCE_GXM_TEXTURE_BASE_FORMAT_YUV422:
         return GL_RGBA;
+
+    // ETC1 is a subset of ETC2, which is what the GPU is given
+    case SCE_GXM_TEXTURE_BASE_FORMAT_ETC1:
+        return GL_COMPRESSED_RGB8_ETC2;
 
     case SCE_GXM_TEXTURE_BASE_FORMAT_UBC1:
         return GL_COMPRESSED_RGBA_S3TC_DXT1_EXT;
@@ -555,8 +564,7 @@ GLenum translate_type(SceGxmTextureBaseFormat base_format) {
     case SCE_GXM_TEXTURE_BASE_FORMAT_S8S8S8:
         return GL_BYTE;
     case SCE_GXM_TEXTURE_BASE_FORMAT_U2F10F10F10:
-        LOG_WARN("Unhandled base format SCE_GXM_TEXTURE_BASE_FORMAT_U2F10F10F10");
-        return GL_UNSIGNED_BYTE;
+        return GL_HALF_FLOAT;
 
     default:
         LOG_WARN("Unhandled base format {}", log_hex(base_format));
@@ -606,6 +614,7 @@ const GLint *translate_swizzle(SceGxmTextureFormat fmt) {
     case SCE_GXM_TEXTURE_BASE_FORMAT_F11F11F10:
     case SCE_GXM_TEXTURE_BASE_FORMAT_U8U8U8:
     case SCE_GXM_TEXTURE_BASE_FORMAT_S8S8S8:
+    case SCE_GXM_TEXTURE_BASE_FORMAT_ETC1:
         return translate_swizzle(static_cast<SceGxmTextureSwizzle3Mode>(swizzle));
 
     case SCE_GXM_TEXTURE_BASE_FORMAT_U1U5U5U5:

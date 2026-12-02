@@ -1,6 +1,6 @@
 # Vita3K libretro core
 
-A [libretro](https://www.libretro.com/) core of [Vita3K](https://github.com/Vita3K/Vita3K), the experimental PlayStation Vita emulator, for RetroArch and other libretro frontends. It is built on upstream Vita3K and on [danprice142's libretro port](https://github.com/danprice142/Vita3K-libretro). The core is currently on Vita3K v0.2.1 build 4123, commit a5aa96572 of 5 October 2026.
+A [libretro](https://www.libretro.com/) core of [Vita3K](https://github.com/Vita3K/Vita3K), the experimental PlayStation Vita emulator, for RetroArch and other libretro frontends. It is built on upstream Vita3K and on [danprice142's libretro port](https://github.com/danprice142/Vita3K-libretro). The core is currently on Vita3K v0.2.1 build 4492, commit b223c9b48 of 2 December 2026.
 
 This repository is the core only: the standalone Vita3K (its Qt interface, updater and Android app) is not part of it. For that, and for compatibility lists, see [Vita3K](https://vita3k.org/).
 
@@ -45,7 +45,7 @@ The pad is the Vita's buttons and sticks. Games that use the gyroscope and accel
 
 ## Core options
 
-- **GPU**: renderer (Automatic follows RetroArch's video driver), internal resolution, anisotropic filtering, the shader compile overlay, surface sync, FPS hack; for Vulkan only, and hidden while the content runs on OpenGL: asynchronous pipeline compilation, memory mapping, high-accuracy rendering. Filtering is left to RetroArch's video settings and shaders.
+- **GPU**: renderer (Automatic follows RetroArch's video driver), internal resolution, anisotropic filtering, the shader compile overlay, surface sync; for Vulkan only, and hidden while the content runs on OpenGL: asynchronous pipeline compilation, memory mapping, high-accuracy rendering. Filtering is left to RetroArch's video settings and shaders.
 - **CPU**: CPU optimizations.
 - **System**: Storage Location (the core's folder with the Vita's storage, installs and caches, the accounts with their saves and trophies, the photo album and the registry being in RetroArch's save directory: `system/vita3k/`, or `vita3k/` in RetroArch's download directory (Settings > Directory > Downloads), from the next start or reset, the data moved over then, and offered only where it all fits; the `.pup` files and camera images stay in `system/vita3k/`), PS TV mode, modules mode, confirm button, system language, date format, time format, file loading delay. The date and time are the host's, as in standalone Vita3K.
 - **Modules**: the firmware's modules (`vs0/sys/external`), each on or off, loaded when Modules Mode (in System) is Auto & Manual or Manual; listed only then. Saved per game with RetroArch's game options, as upstream keeps them per game.

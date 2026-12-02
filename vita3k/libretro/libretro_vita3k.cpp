@@ -1868,7 +1868,7 @@ static void request_guest_shutdown(EmuEnvState &emuenv, const char *reason) {
             std::lock_guard<std::mutex> lock(emuenv.kernel.mutex);
             for (auto &[id, thread] : emuenv.kernel.threads) {
                 lr_log(RETRO_LOG_WARN, "Guest shutdown (%s): force-terminating stuck thread '%s' (id=%d)\n",
-                    shutdown_reason, thread->name.c_str(), id);
+                    shutdown_reason, thread->name, id);
                 thread->exit_delete(false);
                 forced_count++;
             }
@@ -3694,7 +3694,6 @@ static void apply_config_changes() {
     cfg.audio_volume = cfg.current_config.audio_volume;
     cfg.ngs_enable = cfg.current_config.ngs_enable;
     cfg.pstv_mode = cfg.current_config.pstv_mode;
-    cfg.fps_hack = cfg.current_config.fps_hack;
     cfg.file_loading_delay = cfg.current_config.file_loading_delay;
     cfg.psn_signed_in = cfg.current_config.psn_signed_in;
     
@@ -3727,7 +3726,6 @@ static void apply_config_changes() {
     }
 
     if (have_emuenv) {
-        emuenv->display.fps_hack = cfg.current_config.fps_hack;
         emuenv->audio.set_global_volume(cfg.current_config.audio_volume / 100.0f);
     }
     
@@ -3737,7 +3735,6 @@ static void apply_config_changes() {
     lr_log(RETRO_LOG_INFO, "  Resolution: %.1fx\n", cfg.resolution_multiplier);
     lr_log(RETRO_LOG_INFO, "  Disable Surface Sync: %s\n", cfg.disable_surface_sync ? "on" : "off");
     lr_log(RETRO_LOG_INFO, "  Disable Mask Bit: %s\n", cfg.current_config.disable_mask_bit ? "on" : "off");
-    lr_log(RETRO_LOG_INFO, "  FPS Hack: %s\n", cfg.fps_hack ? "enabled" : "disabled");
     lr_log(RETRO_LOG_INFO, "  Memory Mapping: %s\n", cfg.memory_mapping.c_str());
     lr_log(RETRO_LOG_INFO, "  CPU Opt: %s\n", cfg.cpu_opt ? "enabled" : "disabled");
     lr_log(RETRO_LOG_INFO, "  Audio Volume: %d%%\n", cfg.audio_volume);
@@ -3841,10 +3838,6 @@ static void read_core_options() {
             lle_modules.push_back(name);
     }
     show_module_options();
-    
-    read_core_option("vita3k_fps_hack", "disabled", [](const char *value) {
-        libretro.cfg->current_config.fps_hack = parse_enabled_option(value, false);
-    });
     
     read_core_option("vita3k_file_loading_delay", "0", [](const char *value) {
         int delay = parse_int_option(value, 0);

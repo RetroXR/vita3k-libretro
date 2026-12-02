@@ -283,8 +283,12 @@ uint32_t get_max_user_memory(EmuEnvState &emuenv) {
     return max_user;
 }
 
-EXPORT(int, sceKernelGetFreeMemorySize, SceKernelFreeMemorySizeInfo *info) {
-    TRACY_FUNC(sceKernelGetFreeMemorySize, info);
+EXPORT(int, sceKernelGetFreeMemorySize, Ptr<SceKernelFreeMemorySizeInfo> out) {
+    TRACY_FUNC(sceKernelGetFreeMemorySize, out);
+    // An info that isn't all mapped is refused as an argument
+    if (!is_valid_addr_len(emuenv.mem, out.address(), sizeof(SceKernelFreeMemorySizeInfo)))
+        return RET_ERROR(SCE_KERNEL_ERROR_INVALID_ARGUMENT);
+    SceKernelFreeMemorySizeInfo info{};
 
     const uint32_t max_user = get_max_user_memory(emuenv);
 
@@ -295,27 +299,43 @@ EXPORT(int, sceKernelGetFreeMemorySize, SceKernelFreeMemorySizeInfo *info) {
     const auto guard = std::lock_guard<std::mutex>(state->mutex);
 
     // Set the free memory size info
-    info->size_cdram = std::max<int>(max_cdram - state->allocated_cdram, 0);
-    info->size_user = std::max<int>(max_user - state->allocated_user, 0);
-    info->size_phycont = std::max<int>(max_phycont - state->allocated_phycont, 0);
+    info.size_cdram = std::max<int>(max_cdram - state->allocated_cdram, 0);
+    info.size_user = std::max<int>(max_user - state->allocated_user, 0);
+    info.size_phycont = std::max<int>(max_phycont - state->allocated_phycont, 0);
+    // The caller's size word stays as it is
+    copy_to_guest(emuenv.mem, out.address() + sizeof(SceSize), reinterpret_cast<const uint8_t *>(&info) + sizeof(SceSize), sizeof(info) - sizeof(SceSize));
 
     return 0;
 }
 
-EXPORT(int, sceKernelGetMemBlockBase, SceUID uid, Ptr<void> *basep) {
+EXPORT(int, sceKernelGetMemBlockBase, SceUID uid, Ptr<Ptr<void>> basep) {
     TRACY_FUNC(sceKernelGetMemBlockBase, uid, basep);
-    return CALL_EXPORT(ksceKernelGetMemBlockBase, uid, basep);
+    Ptr<void> base;
+    if (const int error = CALL_EXPORT(ksceKernelGetMemBlockBase, uid, &base); error < 0)
+        return error;
+    if (!basep)
+        return RET_ERROR(SCE_KERNEL_ERROR_INVALID_ARGUMENT);
+    if (!is_valid_addr_len(emuenv.mem, basep.address(), sizeof(base)))
+        return RET_ERROR(SCE_KERNEL_ERROR_INVALID_MEMORY_ACCESS);
+    copy_to_guest(emuenv.mem, basep.address(), &base, sizeof(base));
+    return SCE_KERNEL_OK;
 }
 
-EXPORT(int, sceKernelGetMemBlockInfoByAddr, Address addr, SceKernelMemBlockInfo *info) {
+EXPORT(int, sceKernelGetMemBlockInfoByAddr, Address addr, Ptr<SceKernelMemBlockInfo> info) {
     TRACY_FUNC(sceKernelGetMemBlockInfoByAddr, addr, info);
+    // The size word is read and checked before the lookup, the whole struct must be mapped after it
+    SceSize size_word = 0;
+    if (!copy_from_guest(emuenv.mem, &size_word, info.address(), sizeof(size_word)))
+        return RET_ERROR(SCE_KERNEL_ERROR_INVALID_MEMORY_ACCESS);
+    if (size_word > sizeof(SceKernelMemBlockInfo))
+        return RET_ERROR(SCE_KERNEL_ERROR_INVALID_ARGUMENT);
     const auto state = emuenv.kernel.obj_store.get<SysmemState>();
     const auto guard = std::lock_guard<std::mutex>(state->mutex);
-    assert(addr >= 0);
-    assert(info != nullptr);
     for (const auto &[_, block_info] : state->blocks) {
         if (block_info->mappedBase.address() <= addr && (block_info->mappedBase.address() + block_info->mappedSize > addr)) {
-            memcpy(info, block_info.get(), sizeof(SceKernelMemBlockInfo));
+            if (!is_valid_addr_len(emuenv.mem, info.address(), sizeof(SceKernelMemBlockInfo)))
+                return RET_ERROR(SCE_KERNEL_ERROR_INVALID_MEMORY_ACCESS);
+            copy_to_guest(emuenv.mem, info.address(), block_info.get(), sizeof(SceKernelMemBlockInfo));
             return SCE_KERNEL_OK;
         }
     }
@@ -379,8 +399,8 @@ void create_system_font_blocks(EmuEnvState &emuenv) {
         block->size = sizeof(SceKernelMemBlockInfo);
         block->memoryType = SCE_KERNEL_MEMORY_TYPE_NORMAL;
         block->access = SCE_KERNEL_MEMORY_ACCESS_R | SCE_KERNEL_MEMORY_ACCESS_W;
-        std::strncpy(block->name, name, KERNELOBJECT_MAX_NAME_LENGTH);
-        state->blocks.emplace(state->get_next_uid(), block);
+        std::strncpy(block->name, name, SCE_UID_NAMELEN);
+        state->blocks.emplace(emuenv.kernel.get_next_uid(), block);
     }
 }
 
@@ -390,7 +410,7 @@ EXPORT(SceUID, sceKernelOpenMemBlock, const char *pName, int flags) {
     const std::lock_guard<std::mutex> memblock_lock(state->mutex);
 
     const auto it = std::ranges::find_if(state->blocks, [=](const auto &block) {
-        return strncmp(block.second->name, pName, KERNELOBJECT_MAX_NAME_LENGTH) == 0;
+        return strncmp(block.second->name, pName, SCE_UID_NAMELEN) == 0;
     });
 
     if (it != state->blocks.end())
@@ -413,19 +433,21 @@ EXPORT(int, sceKernelOpenVMDomain) {
 EXPORT(int, sceKernelSyncVMDomain, SceUID block_uid, Address base, uint32_t size) {
     TRACY_FUNC(sceKernelSyncVMDomain, block_uid, base, size);
     const auto state = emuenv.kernel.obj_store.get<SysmemState>();
-    const auto guard = std::lock_guard<std::mutex>(state->mutex);
-
-    // The blocks for code first, then any block
-    SceKernelVARange range;
-    if (const auto vm_block = state->vm_blocks.find(block_uid); vm_block != state->vm_blocks.end())
-        range = vm_block->second;
-    else if (const auto block = state->blocks.find(block_uid); block != state->blocks.end())
-        range = { block->second->mappedBase.address(), block->second->mappedSize };
-    else
-        return RET_ERROR(SCE_KERNEL_ERROR_ILLEGAL_BLOCK_ID);
-    if (base < range.addr || uint64_t(base) + size > uint64_t(range.addr) + range.size)
-        return RET_ERROR(SCE_KERNEL_ERROR_MEMBLOCK_RANGE_ERROR);
-    invalidate_jit_cache(*emuenv.kernel.get_thread(thread_id)->cpu, base, size);
+    {
+        const auto guard = std::lock_guard<std::mutex>(state->mutex);
+        // The blocks for code first, then any block
+        SceKernelVARange range;
+        if (const auto vm_block = state->vm_blocks.find(block_uid); vm_block != state->vm_blocks.end())
+            range = vm_block->second;
+        else if (const auto block = state->blocks.find(block_uid); block != state->blocks.end())
+            range = { block->second->mappedBase.address(), block->second->mappedSize };
+        else
+            return RET_ERROR(SCE_KERNEL_ERROR_ILLEGAL_BLOCK_ID);
+        if (base < range.addr || uint64_t(base) + size > uint64_t(range.addr) + range.size)
+            return RET_ERROR(SCE_KERNEL_ERROR_MEMBLOCK_RANGE_ERROR);
+    }
+    // Every thread drops its old code, and the kernel lock comes after the sysmem one is released
+    emuenv.kernel.invalidate_jit_cache(base, size);
 
     return 0;
 }

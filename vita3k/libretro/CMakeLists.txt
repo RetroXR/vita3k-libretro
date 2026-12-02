@@ -22,6 +22,7 @@ target_include_directories(vita3k_libretro PRIVATE
 target_link_libraries(vita3k_libretro PRIVATE
 	app
 	audio
+	cheat
 	camera
 	config
 	ctrl

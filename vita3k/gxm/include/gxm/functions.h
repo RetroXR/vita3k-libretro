@@ -45,6 +45,7 @@ uint32_t bits_per_pixel(SceGxmTextureBaseFormat base_format);
 uint32_t texture_size_first_mip(const SceGxmTexture &texture);
 bool is_bcn_format(SceGxmTextureBaseFormat base_format);
 bool is_pvrt_format(SceGxmTextureBaseFormat base_format);
+bool is_etc_format(SceGxmTextureBaseFormat base_format);
 bool is_block_compressed_format(SceGxmTextureBaseFormat base_format);
 bool is_paletted_format(SceGxmTextureBaseFormat base_format);
 bool is_yuv_format(SceGxmTextureBaseFormat base_format);
@@ -58,6 +59,7 @@ uint32_t get_bits_per_pixel(SceGxmTransferFormat Format);
 void destroy_all_contexts(EmuEnvState &emuenv, bool force_backend_destroy);
 void destroy_all_render_targets(EmuEnvState &emuenv, bool force_backend_destroy);
 void shutdown(EmuEnvState &emuenv);
+void init_compat_mask(EmuEnvState &emuenv, SceUID thread_id);
 void invalidate_sync_objects(GxmState &gxm);
 } // namespace gxm
 
